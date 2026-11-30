@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 공 모양 -->
+    <path
+        android:fillColor="#F2F5F8"
+        android:pathData="M54,28a26,26 0 1,1 -0.1,0z" />
+    <!-- 가운데 오각형 -->
+    <path
+        android:fillColor="#0E1013"
+        android:pathData="M54,42L63,49L59.5,60L48.5,60L45,49z" />
+    <!-- 주변 조각 -->
+    <path
+        android:fillColor="#0E1013"
+        android:pathData="M54,28L60,33L58,40L50,40L48,33z" />
+    <path
+        android:fillColor="#0E1013"
+        android:pathData="M31,44L38,42L42,48L38,55L31,53z" />
+    <path
+        android:fillColor="#0E1013"
+        android:pathData="M77,44L77,53L70,55L66,48L70,42z" />
+    <path
+        android:fillColor="#0E1013"
+        android:pathData="M40,68L47,63L53,66L53,73L46,75z" />
+    <path
+        android:fillColor="#0E1013"
+        android:pathData="M68,68L62,75L55,73L55,66L61,63z" />
+</vector>

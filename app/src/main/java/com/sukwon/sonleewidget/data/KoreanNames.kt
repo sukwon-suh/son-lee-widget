@@ -1,0 +1,70 @@
+package com.sukwon.sonleewidget.data
+
+/** ESPN이 영어로 주는 구단명을 한국어 표기로 바꾼다. 목록에 없으면 영어 이름을 그대로 쓴다. */
+object KoreanNames {
+
+    private val MAP: Map<String, String> = mapOf(
+        // 라리가
+        "Atlético Madrid" to "아틀레티코 마드리드",
+        "Barcelona" to "바르셀로나",
+        "Real Madrid" to "레알 마드리드",
+        "Athletic Club" to "아틀레틱 빌바오",
+        "Real Sociedad" to "레알 소시에다드",
+        "Villarreal" to "비야레알",
+        "Real Betis" to "베티스",
+        "Sevilla" to "세비야",
+        "Valencia" to "발렌시아",
+        "Girona" to "지로나",
+        "Celta Vigo" to "셀타 비고",
+        "Rayo Vallecano" to "라요 바예카노",
+        "Osasuna" to "오사수나",
+        "Getafe" to "헤타페",
+        "Mallorca" to "마요르카",
+        "Alavés" to "알라베스",
+        "Espanyol" to "에스파뇰",
+        "Elche" to "엘체",
+        "Levante" to "레반테",
+        "Deportivo" to "데포르티보",
+        "Málaga" to "말라가",
+        "Real Oviedo" to "오비에도",
+        "Real Valladolid" to "바야돌리드",
+        "Las Palmas" to "라스 팔마스",
+        "Almería" to "알메리아",
+        "Cádiz" to "카디스",
+        "Granada" to "그라나다",
+        "Tenerife" to "테네리페",
+        // MLS
+        "LAFC" to "LA FC",
+        "LA Galaxy" to "LA 갤럭시",
+        "St. Louis CITY SC" to "세인트루이스",
+        "Seattle Sounders FC" to "시애틀 사운더스",
+        "Minnesota United FC" to "미네소타 유나이티드",
+        "New York City FC" to "뉴욕 시티",
+        "New York Red Bulls" to "뉴욕 레드불스",
+        "Red Bull New York" to "뉴욕 레드불스",
+        "Austin FC" to "오스틴",
+        "Vancouver Whitecaps" to "밴쿠버 화이트캡스",
+        "FC Dallas" to "FC 댈러스",
+        "San Jose Earthquakes" to "산호세 어스퀘이크스",
+        "Sporting Kansas City" to "스포팅 캔자스시티",
+        "Real Salt Lake" to "리얼 솔트레이크",
+        "D.C. United" to "DC 유나이티드",
+        "Portland Timbers" to "포틀랜드 팀버스",
+        "Colorado Rapids" to "콜로라도 래피즈",
+        "San Diego FC" to "샌디에이고",
+        "Nashville SC" to "내슈빌",
+        "Houston Dynamo FC" to "휴스턴 다이너모",
+        "Orlando City SC" to "올랜도 시티",
+        "Inter Miami CF" to "인터 마이애미",
+        "Chicago Fire" to "시카고 파이어",
+        "Columbus Crew" to "콜럼버스 크루",
+        "Philadelphia Union" to "필라델피아 유니언",
+        "New England Revolution" to "뉴잉글랜드 레볼루션",
+        "Charlotte FC" to "샬럿",
+        "Atlanta United FC" to "애틀랜타 유나이티드",
+        "Toronto FC" to "토론토",
+        "CF Montréal" to "몬트리올"
+    )
+
+    fun of(english: String): String = MAP[english] ?: english
+}

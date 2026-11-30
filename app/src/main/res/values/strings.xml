@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">손흥민·이강인 위젯</string>
+    <string name="widget_name">손흥민 · 이강인</string>
+    <string name="widget_description">손흥민(LAFC)·이강인(아틀레티코) 다음 경기와 최신 뉴스를 한국시간으로 보여 줍니다.</string>
+    <string name="header_title">⚽ 손흥민 · 이강인</string>
+    <string name="refresh">새로고침</string>
+    <string name="refresh_icon">새로고침</string>
+    <string name="widget_hint">홈 화면을 길게 눌러 \'위젯\'에서 [손흥민 · 이강인]을 추가하면 4x2 카드로 다음 경기와 뉴스를 볼 수 있어요.</string>
+    <string name="data_source">경기 일정 ESPN · 뉴스 Google News RSS · 모든 시간은 한국시간(KST) 기준</string>
+</resources>
