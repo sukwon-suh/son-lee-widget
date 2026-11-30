@@ -23,7 +23,7 @@
         </activity>
 
         <receiver
-            android:name=".widget.SonLeeWidgetProvider"
+            android:name=".widget.SonLeeGlanceReceiver"
             android:exported="true"
             android:label="@string/widget_name">
             <intent-filter>

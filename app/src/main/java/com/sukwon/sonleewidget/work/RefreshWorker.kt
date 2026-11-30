@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.sukwon.sonleewidget.data.FeedRepository
-import com.sukwon.sonleewidget.widget.WidgetRenderer
+import com.sukwon.sonleewidget.widget.SonLeeGlanceWidget
 
 class RefreshWorker(
     appContext: Context,
@@ -13,8 +13,8 @@ class RefreshWorker(
 
     override suspend fun doWork(): Result {
         return try {
-            val feed = FeedRepository.refreshAndStore(applicationContext)
-            WidgetRenderer.updateAll(applicationContext, feed)
+            FeedRepository.refreshAndStore(applicationContext)
+            SonLeeGlanceWidget().updateAll(applicationContext)
             Result.success()
         } catch (t: Throwable) {
             if (runAttemptCount < 2) Result.retry() else Result.failure()

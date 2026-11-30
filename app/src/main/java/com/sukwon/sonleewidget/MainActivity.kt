@@ -16,7 +16,7 @@ import com.sukwon.sonleewidget.data.FeedCache
 import com.sukwon.sonleewidget.data.FeedRepository
 import com.sukwon.sonleewidget.data.NewsItem
 import com.sukwon.sonleewidget.data.PlayerFeed
-import com.sukwon.sonleewidget.widget.WidgetRenderer
+import com.sukwon.sonleewidget.widget.SonLeeGlanceWidget
 import com.sukwon.sonleewidget.work.RefreshScheduler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity() {
 
             result.onSuccess { feed ->
                 render(feed)
-                WidgetRenderer.updateAll(this@MainActivity, feed)
+                withContext(Dispatchers.IO) { runCatching { SonLeeGlanceWidget().updateAll(this@MainActivity) } }
             }.onFailure {
                 val fallback = FeedCache.read(this@MainActivity)
                 if (fallback != null) {
