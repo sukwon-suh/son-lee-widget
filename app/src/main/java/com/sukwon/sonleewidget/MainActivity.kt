@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.lifecycleScope
 import com.sukwon.sonleewidget.data.Display
 import com.sukwon.sonleewidget.data.Feed
@@ -40,7 +41,13 @@ class MainActivity : AppCompatActivity() {
 
         RefreshScheduler.ensurePeriodic(this)
         render(FeedCache.read(this))
-        refresh(manual = false)
+        refresh(manual = intent?.getBooleanExtra(EXTRA_FORCE_REFRESH, false) == true)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_FORCE_REFRESH, false)) refresh(manual = true)
     }
 
     override fun onResume() {
@@ -154,6 +161,8 @@ class MainActivity : AppCompatActivity() {
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     companion object {
+        /** 위젯 탭으로 열렸을 때 즉시 갱신하도록 알리는 extra. */
+        const val EXTRA_FORCE_REFRESH = "com.sukwon.sonleewidget.extra.FORCE_REFRESH"
         private const val FRESH_WINDOW_MS = 20L * 60L * 1000L
     }
 }

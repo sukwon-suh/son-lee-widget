@@ -3,6 +3,7 @@ package com.sukwon.sonleewidget.work
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import androidx.glance.appwidget.updateAll
 import com.sukwon.sonleewidget.data.FeedRepository
 import com.sukwon.sonleewidget.widget.SonLeeGlanceWidget
 

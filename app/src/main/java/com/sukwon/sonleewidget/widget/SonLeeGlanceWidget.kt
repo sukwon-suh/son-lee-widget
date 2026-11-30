@@ -32,7 +32,6 @@ import androidx.glance.layout.padding
 import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
-import androidx.glance.text.TextOverflow
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.sukwon.sonleewidget.MainActivity
@@ -118,13 +117,18 @@ private val DIVIDER = ColorProvider(Color(0xFF2A3038))
 @Composable
 private fun WidgetBody(feed: Feed?) {
     val context = LocalContext.current
+    val openAppAction = actionStartActivity(
+        Intent(context, MainActivity::class.java)
+            .putExtra(MainActivity.EXTRA_FORCE_REFRESH, true)
+    )
 
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
             .background(CARD_BG)
             .cornerRadius(20.dp)
-            .padding(14.dp)
+            .padding(start = 14.dp, top = 12.dp, end = 12.dp, bottom = 10.dp)
+            .clickable(openAppAction)
     ) {
         Row(
             modifier = GlanceModifier.fillMaxWidth(),
@@ -148,7 +152,7 @@ private fun WidgetBody(feed: Feed?) {
                 maxLines = 1,
                 modifier = GlanceModifier
                     .clickable(actionRunCallback<RefreshAction>())
-                    .padding(all = 4.dp)
+                    .padding(horizontal = 4.dp, vertical = 2.dp)
             )
         }
 
@@ -168,17 +172,10 @@ private fun WidgetBody(feed: Feed?) {
 
         Spacer(GlanceModifier.defaultWeight())
         Text(
-            text = "탭하면 앱에서 자세히 보기",
+            text = "위젯을 탭하면 앱에서 자세히 볼 수 있어요",
             style = TextStyle(color = TEXT_FAINT, fontSize = 8.sp),
             maxLines = 1,
-            modifier = GlanceModifier
-                .fillMaxWidth()
-                .clickable(
-                    actionStartActivity(
-                        Intent(context, MainActivity::class.java)
-                            .putExtra(MainActivity.EXTRA_FORCE_REFRESH, true)
-                    )
-                )
+            modifier = GlanceModifier.fillMaxWidth()
         )
     }
 }
@@ -201,22 +198,19 @@ private fun PlayerBlock(player: PlayerFeed?, fallbackName: String, accent: Color
                     .filter { it.isNotBlank() }
                     .joinToString(" · "),
                 style = TextStyle(color = TEXT_DIM, fontSize = 9.sp),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                maxLines = 1
             )
         }
         Text(
             text = player?.let { Display.widgetMatchLine(it) } ?: "불러오는 중…",
             style = TextStyle(color = accent, fontSize = 11.sp),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = GlanceModifier.padding(top = 1.dp)
         )
         Text(
             text = player?.news?.firstOrNull()?.title ?: "새 뉴스 없음",
             style = TextStyle(color = TEXT_DIM, fontSize = 10.sp),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
             modifier = GlanceModifier.padding(top = 1.dp)
         )
     }
