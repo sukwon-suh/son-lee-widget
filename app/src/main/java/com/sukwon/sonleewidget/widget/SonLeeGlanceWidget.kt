@@ -3,6 +3,7 @@ package com.sukwon.sonleewidget.widget
 import android.content.Context
 import android.content.Intent
 import android.appwidget.AppWidgetManager
+import android.content.res.Configuration
 import android.widget.RemoteViews
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -106,17 +107,46 @@ class RefreshAction : ActionCallback {
     }
 }
 
-private val CARD_BG = ColorProvider(Color(0xFF171A1F))
-private val TEXT = ColorProvider(Color(0xFFF2F5F8))
-private val TEXT_DIM = ColorProvider(Color(0xFF9AA3AE))
-private val TEXT_FAINT = ColorProvider(Color(0xFF6D7681))
-private val ACCENT = ColorProvider(Color(0xFF7FD3FF))
-private val ACCENT_GOLD = ColorProvider(Color(0xFFFFD166))
-private val DIVIDER = ColorProvider(Color(0xFF2A3038))
+private data class WidgetPalette(
+    val cardBg: ColorProvider,
+    val text: ColorProvider,
+    val textDim: ColorProvider,
+    val textFaint: ColorProvider,
+    val accent: ColorProvider,
+    val accentGold: ColorProvider,
+    val divider: ColorProvider
+)
+
+private fun widgetPalette(context: Context): WidgetPalette {
+    val isDark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+        Configuration.UI_MODE_NIGHT_YES
+    return if (isDark) {
+        WidgetPalette(
+            cardBg = ColorProvider(Color(0xFF171A1F)),
+            text = ColorProvider(Color(0xFFF2F5F8)),
+            textDim = ColorProvider(Color(0xFF9AA3AE)),
+            textFaint = ColorProvider(Color(0xFF6D7681)),
+            accent = ColorProvider(Color(0xFF7FD3FF)),
+            accentGold = ColorProvider(Color(0xFFFFD166)),
+            divider = ColorProvider(Color(0xFF2A3038))
+        )
+    } else {
+        WidgetPalette(
+            cardBg = ColorProvider(Color(0xFFFFFFFF)),
+            text = ColorProvider(Color(0xFF17212B)),
+            textDim = ColorProvider(Color(0xFF586575)),
+            textFaint = ColorProvider(Color(0xFF778493)),
+            accent = ColorProvider(Color(0xFF087EBD)),
+            accentGold = ColorProvider(Color(0xFF946200)),
+            divider = ColorProvider(Color(0xFFDCE4ED))
+        )
+    }
+}
 
 @Composable
 private fun WidgetBody(feed: Feed?) {
     val context = LocalContext.current
+    val palette = widgetPalette(context)
     val openAppAction = actionStartActivity(
         Intent(context, MainActivity::class.java)
             .putExtra(MainActivity.EXTRA_FORCE_REFRESH, true)
@@ -125,7 +155,7 @@ private fun WidgetBody(feed: Feed?) {
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
-            .background(CARD_BG)
+            .background(palette.cardBg)
             .cornerRadius(20.dp)
             .padding(start = 14.dp, top = 12.dp, end = 12.dp, bottom = 10.dp)
             .clickable(openAppAction)
@@ -136,19 +166,19 @@ private fun WidgetBody(feed: Feed?) {
         ) {
             Text(
                 text = "⚽ 손흥민 · 이강인",
-                style = TextStyle(color = TEXT, fontSize = 13.sp, fontWeight = FontWeight.Bold),
+                style = TextStyle(color = palette.text, fontSize = 13.sp, fontWeight = FontWeight.Bold),
                 maxLines = 1
             )
             Spacer(GlanceModifier.defaultWeight())
             Text(
                 text = feed?.let { "갱신 ${Display.shortDateTime(it.updatedAt)}" } ?: "데이터 없음",
-                style = TextStyle(color = TEXT_FAINT, fontSize = 9.sp),
+                style = TextStyle(color = palette.textFaint, fontSize = 9.sp),
                 maxLines = 1
             )
             Spacer(GlanceModifier.width(6.dp))
             Text(
                 text = "↻",
-                style = TextStyle(color = ACCENT, fontSize = 15.sp, fontWeight = FontWeight.Bold),
+                style = TextStyle(color = palette.accent, fontSize = 15.sp, fontWeight = FontWeight.Bold),
                 maxLines = 1,
                 modifier = GlanceModifier
                     .clickable(actionRunCallback<RefreshAction>())
@@ -157,23 +187,15 @@ private fun WidgetBody(feed: Feed?) {
         }
 
         Spacer(GlanceModifier.fillMaxWidth().height(6.dp))
-        Spacer(GlanceModifier.fillMaxWidth().height(1.dp).background(DIVIDER))
+        Spacer(GlanceModifier.fillMaxWidth().height(1.dp).background(palette.divider))
 
-        PlayerBlock(
-            player = feed?.player("son"),
-            fallbackName = "손흥민",
-            accent = ACCENT
-        )
-        PlayerBlock(
-            player = feed?.player("lee"),
-            fallbackName = "이강인",
-            accent = ACCENT_GOLD
-        )
+        PlayerBlock(feed?.player("son"), "손흥민", palette, palette.accent)
+        PlayerBlock(feed?.player("lee"), "이강인", palette, palette.accentGold)
 
         Spacer(GlanceModifier.defaultWeight())
         Text(
             text = "위젯을 탭하면 앱에서 자세히 볼 수 있어요",
-            style = TextStyle(color = TEXT_FAINT, fontSize = 8.sp),
+            style = TextStyle(color = palette.textFaint, fontSize = 8.sp),
             maxLines = 1,
             modifier = GlanceModifier.fillMaxWidth()
         )
@@ -181,7 +203,12 @@ private fun WidgetBody(feed: Feed?) {
 }
 
 @Composable
-private fun PlayerBlock(player: PlayerFeed?, fallbackName: String, accent: ColorProvider) {
+private fun PlayerBlock(
+    player: PlayerFeed?,
+    fallbackName: String,
+    palette: WidgetPalette,
+    accent: ColorProvider
+) {
     Column(modifier = GlanceModifier.fillMaxWidth().padding(top = 6.dp)) {
         Row(
             modifier = GlanceModifier.fillMaxWidth(),
@@ -189,7 +216,7 @@ private fun PlayerBlock(player: PlayerFeed?, fallbackName: String, accent: Color
         ) {
             Text(
                 text = player?.name ?: fallbackName,
-                style = TextStyle(color = TEXT, fontSize = 12.sp, fontWeight = FontWeight.Bold),
+                style = TextStyle(color = palette.text, fontSize = 12.sp, fontWeight = FontWeight.Bold),
                 maxLines = 1
             )
             Spacer(GlanceModifier.defaultWeight())
@@ -197,7 +224,7 @@ private fun PlayerBlock(player: PlayerFeed?, fallbackName: String, accent: Color
                 text = listOfNotNull(player?.teamName, player?.standing)
                     .filter { it.isNotBlank() }
                     .joinToString(" · "),
-                style = TextStyle(color = TEXT_DIM, fontSize = 9.sp),
+                style = TextStyle(color = palette.textDim, fontSize = 9.sp),
                 maxLines = 1
             )
         }
@@ -209,7 +236,7 @@ private fun PlayerBlock(player: PlayerFeed?, fallbackName: String, accent: Color
         )
         Text(
             text = player?.news?.firstOrNull()?.title ?: "새 뉴스 없음",
-            style = TextStyle(color = TEXT_DIM, fontSize = 10.sp),
+            style = TextStyle(color = palette.textDim, fontSize = 10.sp),
             maxLines = 1,
             modifier = GlanceModifier.padding(top = 1.dp)
         )

@@ -2,6 +2,12 @@
 
 손흥민(LAFC · MLS)과 이강인(아틀레티코 마드리드 · 라리가)의 **다음 경기 일시·상대**와 **최신 뉴스 헤드라인**을 홈 화면 위젯과 앱에서 보여 주는 안드로이드 앱입니다. 모든 경기 시간은 **한국시간(Asia/Seoul)** 으로 표시합니다.
 
+## 테마
+
+- 앱 화면과 홈 화면 위젯 모두 **시스템 라이트/다크 모드**를 따릅니다.
+- Android 설정에서 다크 모드를 바꾸면 앱 화면은 즉시 새 팔레트를 사용합니다. 홈 화면 위젯은 런처의 위젯 갱신 시 새 팔레트로 다시 그려집니다.
+- 라이트 모드는 밝은 배경과 진한 텍스트, 다크 모드는 기존의 어두운 배경과 밝은 텍스트를 사용합니다.
+
 ## 받아서 설치하기
 
 1. 릴리스에서 APK를 내려받습니다.
@@ -25,7 +31,7 @@
   - `WorkManager`로 2시간마다 백그라운드 갱신
   - 마지막 데이터는 기기에 저장되어 네트워크가 없어도 이전 정보를 보여 줍니다.
 - **안전장치**
-  - Glance 컴포지션이 실패해도 `onCompositionError`에서 텍스트 전용 폴백 레이아웃을 그립니다. (홈 화면의 "콘텐츠를 표시할 수 없습니다" 방지)
+  - Glance 컴포지션이 실패해도 `onCompositionError`에서 텍스트 전용 폴백 레이아웃을 그립니다.
   - `ActionCallback`은 R8/ProGuard keep 규칙으로 보호됩니다.
 
 ## 데이터 출처
@@ -45,39 +51,30 @@
 로컬에 JDK 17과 Android SDK가 필요합니다.
 
 ```bash
-gradle :app:assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
+gradle :app:assembleDebug
 ```
-
-Gradle Wrapper는 저장소에 포함하지 않았습니다. CI에서는 `gradle/actions/setup-gradle@v4`가 Gradle 8.9를 설치해 빌드합니다. 로컬에서 wrapper를 쓰려면 `gradle wrapper --gradle-version 8.9`로 생성하세요.
 
 ## 자동 빌드
 
 `.github/workflows/build-apk.yml`
 
-- `main` 브랜치에 푸시하거나 수동 실행(`workflow_dispatch`)하면 `ubuntu-latest` + JDK 17 + Gradle 8.9로 `assembleDebug`를 수행합니다.
-- 빌드 결과는 **Artifact**(30일 보관)와 **GitHub Release**(`v1.0.<run_number>` 태그, 최신 릴리스 고정 주소) 두 곳에 올라갑니다.
+- `main` 브랜치에 푸시하거나 수동 실행하면 GitHub Actions가 APK를 빌드합니다.
+- 빌드 결과는 Artifact와 GitHub Release에 올라갑니다. 릴리스에는 APK가 첨부됩니다.
 
 ## 구조
 
 ```
 app/src/main/java/com/sukwon/sonleewidget/
-├── MainActivity.kt              # 앱 화면 (위젯 탭 시 강제 갱신)
-├── SonLeeApp.kt                 # 주기 갱신 예약
+├── MainActivity.kt
+├── SonLeeApp.kt
 ├── data/
-│   ├── EspnClient.kt            # ESPN 일정/결과 파싱
-│   ├── NewsClient.kt            # Google News RSS 파싱
-│   ├── FeedRepository.kt        # 두 선수 동시 수집
-│   ├── FeedCache.kt             # SharedPreferences 캐시
-│   ├── Display.kt               # KST 포매팅
-│   ├── KoreanNames.kt           # 구단 한글 표기
-│   └── Models.kt
 ├── widget/
-│   └── SonLeeGlanceWidget.kt    # GlanceAppWidget + Receiver + RefreshAction
-└── work/                        # WorkManager 갱신 작업
+│   └── SonLeeGlanceWidget.kt
+└── work/
 ```
 
 ## 설정
 
 - 패키지: `com.sukwon.sonleewidget`
 - `minSdk 26` / `targetSdk 35` / Kotlin + Gradle KTS
-- 위젯: `androidx.glance:glance-appwidget:1.1.1` (Kotlin Compose 플러그인 2.0.21)
+- 위젯: `androidx.glance:glance-appwidget:1.1.1`
