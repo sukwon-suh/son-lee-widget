@@ -11,7 +11,7 @@
 ## 받아서 설치하기
 
 1. 릴리스에서 APK를 내려받습니다.
-   - 고정 주소: `https://github.com/sukwon-suh/son-lee-widget/releases/latest/download/son-lee-widget-debug.apk`
+      - [최신 APK 직접 다운로드](https://github.com/sukwon-suh/son-lee-widget/releases/latest/download/son-lee-widget-debug.apk)
 2. 폰에서 APK를 열어 설치합니다. (출처를 알 수 없는 앱 설치 허용이 필요할 수 있습니다.)
    - **이전 빌드를 설치한 적이 있다면 먼저 삭제**한 뒤 설치하세요. 무료 GitHub Actions 러너는 실행마다 새 디버그 서명 키를 만들기 때문에 덮어쓰기 설치가 서명 불일치로 거부됩니다.
 3. 홈 화면을 길게 눌러 **위젯 → [손흥민 · 이강인]** 을 골라 4x2 카드를 놓습니다.
